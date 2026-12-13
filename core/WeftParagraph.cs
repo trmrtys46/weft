@@ -14,7 +14,7 @@ public sealed record WeftRun(string Text, WeftSpan Source, WeftStylePatch Style)
     internal WeftRun Remap(Func<WeftSpan, WeftSpan> map) => this with { Source = map(Source), Link = Link is { } l ? map(l) : null, Note = Note?.Remap(map) };
 }
 
-// Level is the heading level (1-3) or list depth (1-3); Marker is the list mark as written.
+// Level is the heading level (1-6) or list depth (1-3); Marker is the list mark as written.
 public sealed record WeftLine(int Level, string Marker, IReadOnlyList<WeftRun> Runs, WeftSpan Source);
 
 /// <summary>Grammar 7 body text. Derived from the unchanged source; never stored on its own.</summary>

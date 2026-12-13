@@ -162,17 +162,20 @@ public partial class WeftView : Control
         {
             var element = group.Elements[cell.ElementIndex]; var texture = Texture(element);
             var frame = Rect(cell.Photo.Frame, origin);
+            var border = frame;
             if (texture is not null)
             {
                 var destination = Rect(cell.Photo.Destination, origin); var source = Rect(cell.Photo.Source, Vector2.Zero);
                 _paint.Add(() => DrawTextureRectRegion(texture, destination, source));
+                // Without pad, hug the drawn picture so contain letterboxing leaves no gap inside the border.
+                if (!WeftPhotoLayout.HasPadding(element)) border = destination;
             }
             else { _paint.Add(() => DrawRect(frame, WeftTheme.Current.Selection)); Text(F("No image: {0}", element.Value), frame, style); }
-            Frame(frame, Styled(element, style) with { Background = 0 });
+            Frame(border, Styled(element, style) with { Background = 0 });
             if (texture is not null && PhotoActivated is not null)
             {
                 _photos[element.Value] = element;
-                var hit = new Control { Position = frame.Position, Size = frame.Size, MouseDefaultCursorShape = CursorShape.PointingHand };
+                var hit = new Control { Position = border.Position, Size = border.Size, MouseDefaultCursorShape = CursorShape.PointingHand };
                 hit.GuiInput += input => { if (input is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true }) { PhotoActivated?.Invoke(element); hit.AcceptEvent(); } };
                 AddChild(hit);
             }

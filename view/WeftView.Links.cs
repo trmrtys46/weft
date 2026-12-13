@@ -57,7 +57,7 @@ public partial class WeftView
         var image = WeftDecoration.Image(cell, "deco");
         if (image is null || Texture(image) is not { } texture) return;
         Budget();
-        var placement = WeftDecoration.Calculate(cell, bounds.Size.X, bounds.Size.Y, new(texture.GetWidth(), texture.GetHeight()));
+        var placement = WeftDecoration.Calculate(cell, bounds.Size.X, bounds.Size.Y, new(texture.GetWidth(), texture.GetHeight()), _document!.Version);
         var destination = Rect(placement, bounds.Position);
         _paint.Add(() => DrawTextureRect(texture, destination, false));
     }

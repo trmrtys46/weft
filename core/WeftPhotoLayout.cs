@@ -8,6 +8,16 @@ public sealed record WeftPhotoPlacement(WeftRectangle Frame, WeftRectangle Desti
 /// <summary>Pure image-region geometry, in host logical UI units. Captions are outside this region.</summary>
 public static class WeftPhotoLayout
 {
+    /// <summary>True when the photo requests a positive inner margin around the picture.</summary>
+    public static bool HasPadding(WeftElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        return element.Attributes.FirstOrDefault(a => a.Name == "pad") is { } pad
+            && pad.Value.EndsWith("px", StringComparison.Ordinal)
+            && double.TryParse(pad.Value[..^2], NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double value)
+            && value > 0;
+    }
+
     internal static bool ValidLength(string value, bool percent, bool zero)
     {
         bool isPercent = value.EndsWith('%');

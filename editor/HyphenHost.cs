@@ -3,7 +3,7 @@ using Godot;
 namespace Hyphen.Editor;
 
 // What the Hyphen editor asks of the game it runs in: sizes and looks, where a popup opens, how typing in progress is finished,
-// the colour button and the help window's frame. A game sets Current once at start (wEdit: AppHyphenHost); without that the
+// the colour button and the help window's frame. A game sets Current once at start; without that the
 // editor uses the plain Godot behaviour below. The editor asks on use, so a subclass may answer differently over time.
 public class HyphenHost
 {

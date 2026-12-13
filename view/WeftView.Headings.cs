@@ -48,7 +48,7 @@ public partial class WeftView
         if (!Editing)
         {
             var fold = new Button { Name = "WeftHeadingFold" + heading.BlockIndex, Text = IsHeadingClosed(heading) ? Closed : Open, Flat = true, FocusMode = FocusModeEnum.None,
-                Position = new(0, (float)y), Size = new(HeadingFoldWidth, (float)height), TooltipText = T("Collapse") };
+                Position = new(0, (float)y), Size = new(HeadingFoldWidth, (float)height), TooltipText = IsHeadingClosed(heading) ? T("Expand") : T("Collapse") };
             fold.AddThemeFontSizeOverride("font_size", FoldFontSize); fold.Pressed += () => ToggleHeading(heading); AddChild(fold);
         }
         _headingTops[Key(heading)] = (float)y;
@@ -79,7 +79,7 @@ public partial class WeftView
         double titleHeight = Measure(T("Contents"), inner - HeadingFoldWidth, title), listHeight = 0;
         Text(T("Contents"), new(ContentsPadding, top, inner - HeadingFoldWidth, (float)titleHeight), title);
         var toggle = new Button { Name = "WeftContentsToggle", Text = _contentsClosed ? Closed : Open, Flat = true, FocusMode = FocusModeEnum.None,
-            Position = new(box - ContentsPadding - HeadingFoldWidth, top), Size = new(HeadingFoldWidth, (float)titleHeight), TooltipText = T("Collapse contents") };
+            Position = new(box - ContentsPadding - HeadingFoldWidth, top), Size = new(HeadingFoldWidth, (float)titleHeight), TooltipText = _contentsClosed ? T("Expand contents") : T("Collapse contents") };
         toggle.AddThemeFontSizeOverride("font_size", FoldFontSize); toggle.Pressed += () => { _contentsClosed = !_contentsClosed; Refresh(); }; AddChild(toggle);
         if (!_contentsClosed)
         {

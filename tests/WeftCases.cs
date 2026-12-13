@@ -4,8 +4,8 @@ using Hyphen;
 namespace Weft.Tests;
 
 // The shared grammar cases: each cases/<name>.weft (plain text whose first line is "weft N") must parse to exactly
-// cases/<name>.expected (WeftDump). Used by this folder's console runner and by wEdit's own test suite, so a game that
-// copies the addon checks the same pairs. Files are compared byte for byte; .gitattributes keeps them out of newline changes.
+// cases/<name>.expected (WeftDump). Used by this folder's console runner and reusable from a host project's test suite,
+// so any game copying the addon checks the same pairs. Files are compared byte for byte; .gitattributes keeps them out of newline changes.
 public static class WeftCases
 {
     // One line per case that does not match; empty when all match. With write, mismatching or missing .expected files

@@ -44,6 +44,13 @@ WeftTheme.Current = new MyTheme();
 HyphenHost.Current = new MyHost();
 ```
 
+If you use the editor, release its cached Godot resources during shutdown to avoid orphan resource warnings:
+
+```csharp
+HyphenIcons.ReleaseCache();
+HyphenPalette.ReleaseCache();
+```
+
 ## Localization
 
 All text the addon shows is English and passes through `WeftLocale.Translate`, keyed by the English text.
@@ -55,6 +62,11 @@ HyphenGuide.Pages = myTranslatedGuide;   // the grammar help, examples included
 ```
 
 Text is translated when a control is built, so rebuild open views after switching languages.
+To list every English key the addon passes to `WeftLocale`:
+
+```
+dotnet run --project addons/weft/tests -- --strings
+```
 
 ## Layout
 
@@ -82,7 +94,7 @@ dotnet run --project addons/weft/tests
 
 | Weft | Grammar | .NET | Godot |
 |---|---|---|---|
-| 1.0 | 1–10 | 10 | 4.8 (.NET) |
+| 1.1 | 1–10 | 10 | 4.8 (.NET) |
 
 Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 

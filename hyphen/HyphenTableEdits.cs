@@ -64,6 +64,17 @@ public static class HyphenTableEdits
         Flag(spot.Source, edits, cell.Content.Attributes, end, ["top", "mid", "bot"], vertical);
         return Finish(spot, edits, caret, version, spot.Table.Rows, spot.Table.Columns);
     }
+    // Toggles `fld` on the current row so readers can fold it (grammar 8+).
+    public static HyphenChange ToggleFold(string source, int caret, int version)
+    {
+        if (version < 8) throw new ArgumentException(T("This text's grammar has no folding rows."));
+        var spot = Open(source, caret, version); var edits = new List<Edit>();
+        var row = spot.Table.RowSettings[spot.Row];
+        bool folded = row.Attributes.Any(a => a.Name == "fld");
+        int end = End(spot.Source, row.Span.Start + row.Span.Length, row.Span.Start);
+        Flag(spot.Source, edits, row.Attributes, end, ["fld"], folded ? null : "fld");
+        return Finish(spot, edits, caret, version, spot.Table.Rows, spot.Table.Columns);
+    }
     public static HyphenChange AddRow(string source, int caret, bool below, int version)
     {
         var spot = Open(source, caret, version); var table = spot.Table; var edits = new List<Edit>();

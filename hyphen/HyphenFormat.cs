@@ -59,7 +59,7 @@ public static partial class HyphenFormat
         {
             string text = source.Substring(p.Start, p.Length);
             if (text.AsSpan().IndexOfAny('{', '}') >= 0) throw new ArgumentException(T("Styled text cannot be styled again inside."));
-            string written = text.Contains(" - ", StringComparison.Ordinal) ? "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"" : text;
+            string written = NeedsQuotes(text) ? "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"" : text;
             return (p.Start, p.Length, "{" + written + " - " + attribute + "}", 1, written.Length);
         });
     }
@@ -71,6 +71,7 @@ public static partial class HyphenFormat
         var starts = new List<int>();
         for (int line = first; line <= last && line <= source.Length; line = LineEnd(source, line) + 1) starts.Add(line);
         string result = source;
+        int lastStop = LineEnd(source, starts[^1]);
         foreach (int line in Enumerable.Reverse(starts))
         {
             int stop = LineEnd(result, line), from = line + LinePrefix().Match(result[line..stop]).Length, to = stop;
@@ -79,10 +80,14 @@ public static partial class HyphenFormat
             if (to == from) continue;
             var whole = new WeftSpan(from, to - from);
             bool plainLeft = attribute == "lft" && Group(result, whole) is null;
-            if (!plainLeft) result = Style(result, whole, attribute, version).Source;
+            if (!plainLeft)
+            {
+                string next = Style(result, whole, attribute, version).Source;
+                lastStop += next.Length - result.Length;
+                result = next;
+            }
         }
-        int end = LineEnd(result, starts[^1] + Math.Max(0, result.Length - source.Length));
-        return new(result, new(first, Math.Max(0, Math.Min(end, result.Length) - first)));
+        return new(result, new(first, Math.Max(0, lastStop - first)));
     }
 
     // Toggles a line kind on each selected line: "# "…"###### ", "- ", "1. " (numbered in order) or "> ".
@@ -202,14 +207,26 @@ public static partial class HyphenFormat
     private static WeftSpan? Group(string source, WeftSpan selection)
     {
         int line = LineStart(source, selection.Start), stop = LineEnd(source, selection.Start), end = selection.Start + selection.Length;
-        for (int open = source.LastIndexOf('{', Math.Max(line, selection.Start == source.Length ? selection.Start - 1 : selection.Start), Math.Max(0, selection.Start - line + 1)); open >= line;)
+        if (stop <= line) return null;
+        int from = Math.Min(selection.Start, stop - 1);
+        int open = source.LastIndexOf('{', from, from - line + 1);
+        if (open < line) return null;
+        int close = source.IndexOf('}', open, stop - open);
+        if (close < 0 || close + 1 < end) return null;
+        string inner = source.Substring(open + 1, close - open - 1);
+        return !inner.Contains('{') && HasSeparator(inner) ? new WeftSpan(open, close + 1 - open) : null;
+    }
+    private static bool NeedsQuotes(string text) => text.Contains('"') || text.EndsWith('\\') || HasSeparator(text);
+    private static bool HasSeparator(string text)
+    {
+        bool quote = false;
+        for (int i = 0; i < text.Length; i++)
         {
-            int close = source.IndexOf('}', open, stop - open);
-            if (close < 0 || close + 1 < end) return null;
-            string inner = source.Substring(open + 1, close - open - 1);
-            return inner.Contains(" - ", StringComparison.Ordinal) && !inner.Contains('{') ? new WeftSpan(open, close + 1 - open) : null;
+            if (text[i] == '\\') { i++; continue; }
+            if (text[i] == '"') { quote = !quote; continue; }
+            if (!quote && text[i] == '-' && i > 0 && char.IsWhiteSpace(text[i - 1])) return true;
         }
-        return null;
+        return false;
     }
     // Text and attributes of {…}; a quoted text may hold " - ".
     private static List<string> Split(string inner)
@@ -219,7 +236,7 @@ public static partial class HyphenFormat
         {
             if (inner[i] == '\\') { i++; continue; }
             if (inner[i] == '"') quote = !quote;
-            else if (!quote && string.CompareOrdinal(inner, i, " - ", 0, 3) == 0) { parts.Add(inner[start..i].Trim()); start = i + 3; i += 2; }
+            else if (!quote && inner[i] == '-' && i > 0 && char.IsWhiteSpace(inner[i - 1])) { parts.Add(inner[start..i].Trim()); start = i + 1; }
         }
         parts.Add(inner[start..].Trim()); return parts;
     }

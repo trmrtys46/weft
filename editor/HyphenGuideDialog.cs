@@ -65,10 +65,24 @@ public partial class HyphenGuideDialog : Window
         SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore
     };
 
+    private Viewport? _hostViewport;
+
     public void Open()
     {
         if (Tabs is null) Build();
+        if (_hostViewport is null && GetParent() is Node parent)
+        {
+            _hostViewport = parent.GetViewport();
+            _hostViewport.SizeChanged += OnHostResized;
+        }
         CenterInHost(); Popup(); _close.GrabFocus();
+    }
+    private void OnHostResized() { if (Visible) CenterInHost(); }
+    public override void _ExitTree()
+    {
+        if (_hostViewport is not null && GodotObject.IsInstanceValid(_hostViewport))
+            _hostViewport.SizeChanged -= OnHostResized;
+        _hostViewport = null;
     }
     private void CenterInHost()
     {
@@ -76,5 +90,4 @@ public partial class HyphenGuideDialog : Window
         Size = new(Math.Min(MaximumWidth, Math.Max(1, host.X - 32)), Math.Min(MaximumHeight, Math.Max(1, host.Y - 32)));
         Position = (host - Size) / 2;
     }
-    public override void _Process(double delta) { if (Visible) CenterInHost(); }
 }

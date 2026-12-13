@@ -3,7 +3,7 @@ using static Weft.WeftLocale;
 
 namespace Weft.View;
 
-// The colours, fonts and text sizes the Weft views draw with. A game sets Current once at start (wEdit: AppWeftTheme); without that
+// The colours, fonts and text sizes the Weft views draw with. A game sets Current once at start; without that
 // the views use the plain light values below. Views read it on every layout, so a subclass may answer differently over time
 // (a dark mode, a UI size setting) and only needs the views refreshed.
 public class WeftTheme

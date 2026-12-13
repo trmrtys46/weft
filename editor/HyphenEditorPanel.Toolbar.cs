@@ -10,7 +10,7 @@ namespace Hyphen.Editor;
 // text in the edit screen; there a tool with no text box open changes the chosen object as a whole.
 public partial class HyphenEditorPanel
 {
-    public const int TableInsert = 0, RowAbove = 1, RowBelow = 2, ColumnLeft = 3, ColumnRight = 4, RowDelete = 5, ColumnDelete = 6, MergeRight = 7, MergeDown = 8, Unmerge = 9, FrameRemove = 10, CellSpace = 11;
+    public const int TableInsert = 0, RowAbove = 1, RowBelow = 2, ColumnLeft = 3, ColumnRight = 4, RowDelete = 5, ColumnDelete = 6, MergeRight = 7, MergeDown = 8, Unmerge = 9, FrameRemove = 10, CellSpace = 11, RowFold = 12;
     private static readonly int[] Sizes = [12, 14, 16, 18, 20, 24, 28, 32, 40, 48];
     private readonly PanelContainer _bar = new() { Name = "HyphenToolbar" }, _statusBar = new() { Name = "HyphenStatusBar" };
     private readonly Label _message = new() { Name = "HyphenMessage", SizeFlagsHorizontal = SizeFlags.ExpandFill, ClipText = true, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
@@ -45,6 +45,7 @@ public partial class HyphenEditorPanel
         foreach (var b in new[] { _undo, _redo }) { b.ExpandIcon = true; b.AddThemeConstantOverride("icon_max_width", 16); b.IconAlignment = HorizontalAlignment.Center; }
         Gap();
         var bold = Inline("HyphenBold", "B", T("Bold (Ctrl+B)"), () => Mark("**", "b")); if (WeftTheme.Current.BoldFont is { } boldFont) bold.AddThemeFontOverride("font", boldFont);
+        Inline("HyphenItalic", "I", T("Italic (Ctrl+I)"), () => Attribute("i"));
         Inline("HyphenUnderline", "U", T("Underline (Ctrl+U)"), () => Mark("__", "u"));
         Inline("HyphenStrike", "S", T("Strikethrough"), () => Mark("~~", null));
         Gap();
@@ -78,8 +79,8 @@ public partial class HyphenEditorPanel
             var button = new Button { Name = "HyphenMode" + mode, Text = text, Flat = true, ToggleMode = true, FocusMode = FocusModeEnum.None, CustomMinimumSize = new(0, 30) };
             modes.AddChild(button); button.Pressed += () => FinishInput(() => SwitchMode(mode)); _modes[mode] = button;
         }
-        // ?: the grammar help beside every Weft editor (the country document, the infobox arrangement, event text…), one window
-        // per editor made at the first press. A host with its own help button (the writing practice) turns it off.
+        // ?: the grammar help beside every Weft editor, one window per editor made at the first press.
+        // A host with its own help button can turn it off via GuideButton.
         var help = new Button { Name = "HyphenGuideButton", Text = "?", TooltipText = T("Grammar help"), Flat = true, FocusMode = FocusModeEnum.None,
             CustomMinimumSize = new(30, 30), Visible = GuideButton };
         line.AddChild(help);
@@ -108,6 +109,7 @@ public partial class HyphenEditorPanel
         menu.AddItem(T("Insert table…"), TableInsert); menu.AddSeparator();
         menu.AddItem(T("Insert row above"), RowAbove); menu.AddItem(T("Insert row below"), RowBelow); menu.AddItem(T("Insert column left"), ColumnLeft); menu.AddItem(T("Insert column right"), ColumnRight); menu.AddSeparator();
         menu.AddItem(T("Delete row"), RowDelete); menu.AddItem(T("Delete column"), ColumnDelete); menu.AddSeparator();
+        menu.AddItem(T("Toggle folding row"), RowFold); menu.AddSeparator();
         menu.AddItem(T("Merge with the right cell"), MergeRight); menu.AddItem(T("Merge with the cell below"), MergeDown); menu.AddItem(T("Split merged cell"), Unmerge); menu.AddSeparator();
         menu.AddItem(T("Cell padding…"), CellSpace); menu.AddItem(T("Remove border"), FrameRemove);
         _tableMenu.AboutToPopup += () =>
@@ -135,6 +137,7 @@ public partial class HyphenEditorPanel
             ColumnLeft => HyphenTableEdits.AddColumn(s, at, false, _version), ColumnRight => HyphenTableEdits.AddColumn(s, at, true, _version),
             RowDelete => HyphenTableEdits.DeleteRow(s, at, _version), ColumnDelete => HyphenTableEdits.DeleteColumn(s, at, _version),
             MergeRight => HyphenTableEdits.MergeRight(s, at, _version), MergeDown => HyphenTableEdits.MergeDown(s, at, _version),
+            RowFold => HyphenTableEdits.ToggleFold(s, at, _version),
             FrameRemove => HyphenTableEdits.Frame(s, at, null, _version),
             _ => HyphenTableEdits.Unmerge(s, at, _version)
         };

@@ -15,6 +15,7 @@ public partial class HyphenEditorPanel
     private HyphenTarget? _selected;
     private int _selectedIndex = -1;
     private long _selectedRevision;
+    private long _lastTypeMs;
     private bool _syncing;
     private readonly Dictionary<HyphenMode, Button> _modes = new();
     private Button _undo = null!, _redo = null!;
@@ -31,11 +32,14 @@ public partial class HyphenEditorPanel
         ApplyMode(); UpdateTools();
     }
     private void ResetDraft(string source, int version, IEnumerable<WeftBoundReference>? bindings = null)
-    { CancelVisual(); Draft = new(source, version, bindings); _selected = null; _selectedIndex = -1; if (_built) UpdateTools(); }
+    { CancelVisual(); Draft = new(source, version, bindings); _selected = null; _selectedIndex = -1; _lastTypeMs = 0; if (_built) UpdateTools(); }
     private void TrackSource()
     {
         if (_syncing) return;
-        try { Draft.SetText(SourceEdit.Text); SourceEdit.ClearUndoHistory(); }
+        long now = Environment.TickCount64;
+        bool burst = now - _lastTypeMs < 1000;
+        _lastTypeMs = now;
+        try { Draft.SetText(SourceEdit.Text, burst); SourceEdit.ClearUndoHistory(); }
         catch (ArgumentException error) { ShowMessage(error.Message); }
         _selected = null; if (_built) UpdateTools();
     }
@@ -44,7 +48,7 @@ public partial class HyphenEditorPanel
         _undo.Disabled = !Draft.CanUndo; _redo.Disabled = !Draft.CanRedo;
         foreach (var (mode, button) in _modes) button.SetPressedNoSignal(mode == Mode);
         bool source = Mode is HyphenMode.Source or HyphenMode.Split, element = _selected?.Element is not null;
-        foreach (var button in _inlineTools) button.Disabled = !InlineReady && !(element && button.Name == "HyphenBold");
+        foreach (var button in _inlineTools) button.Disabled = !InlineReady && !(element && (button.Name == "HyphenBold" || button.Name == "HyphenItalic" || button.Name == "HyphenUnderline"));
         foreach (var button in _objectTools) button.Disabled = !InlineReady && !element;
         _headingMenu.Disabled = !InlineReady;
         _sizeMenu.Disabled = _textColor.Disabled = _backColor.Disabled = !InlineReady && !element;
@@ -78,18 +82,29 @@ public partial class HyphenEditorPanel
         var focus = GetViewport().GuiGetFocusOwner();
         if (focus is null || !IsAncestorOf(focus)) return;
         if (input is not InputEventKey { Pressed: true, Echo: false } key || !(key.CtrlPressed || key.MetaPressed)) return;
-        if (key.Keycode is not (Key.Z or Key.Y or Key.B or Key.U or Key.K) || SourceEdit.HasImeText() || VisualInput?.HasImeText() == true) return;
+        if (key.Keycode is not (Key.Z or Key.Y or Key.B or Key.I or Key.U or Key.K) || SourceEdit.HasImeText() || VisualInput?.HasImeText() == true) return;
         if (key.Keycode == Key.Z && key.ShiftPressed || key.Keycode == Key.Y) RedoDraft();
         else if (key.Keycode == Key.Z) UndoDraft();
         else if (key.Keycode == Key.B) Mark("**", "b");
+        else if (key.Keycode == Key.I) Attribute("i");
         else if (key.Keycode == Key.U) Mark("__", "u");
         else UseLinkTool();
         GetViewport().SetInputAsHandled();
     }
-    public void UndoDraft() { if (!CommitVisual()) return; if (Draft.Undo()) SyncDraft(); }
-    public void RedoDraft() { if (!CommitVisual()) return; if (Draft.Redo()) SyncDraft(); }
+    public void UndoDraft() { if (!CommitVisual()) return; if (Draft.Undo()) RestoreDraftCaret(); }
+    public void RedoDraft() { if (!CommitVisual()) return; if (Draft.Redo()) RestoreDraftCaret(); }
+    private void RestoreDraftCaret()
+    {
+        SyncDraft();
+        if (Mode is HyphenMode.Source or HyphenMode.Split && Draft.Caret is { } caret)
+        {
+            Select(SourceEdit, new(caret, 0));
+            SourceEdit.CenterViewportToCaret();
+        }
+    }
     private void SyncDraft()
     {
+        _lastTypeMs = 0;
         int line = SourceEdit.GetCaretLine(), column = SourceEdit.GetCaretColumn();
         _syncing = true; SourceEdit.Text = Draft.Source; SourceEdit.ClearUndoHistory(); _syncing = false;
         SourceEdit.SetCaretLine(Math.Min(line, SourceEdit.GetLineCount() - 1)); SourceEdit.SetCaretColumn(column);

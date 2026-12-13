@@ -56,14 +56,15 @@ public static partial class HyphenOutline
         _ => null
     };
 
-    [GeneratedRegex(@"^(table\)|\(row\)|\(cell\)|photo\)|\(photo\)|link\)|\(w\b|\(h\b|;\s*$|\(w;|\(h;)")] private static partial Regex Command();
+    [GeneratedRegex(@"^(table\)|\(row\)|\(cell\)|photo\)|\(photo\)|\((?="")|link\)|\(w;|\(h;|\(w(?=\s|$)|\(h(?=\s|$)|;\s*$)")] private static partial Regex Command();
+    [GeneratedRegex(@"^  (photo\)|\(photo\)|\((?="")|link\)|\(w;|\(h;|\(w(?=\s|$)|\(h(?=\s|$)|;\s*$)")] private static partial Regex IndentedCommand();
     [GeneratedRegex("\"(?:\\\\.|[^\"\\\\])*\"")] private static partial Regex Quoted();
-    [GeneratedRegex(@"(?<=\s)- [^\s""-][^\s""]*(?: [^\s""-][^\s""]*)?")] private static partial Regex Setting();
+    [GeneratedRegex(@"(?<=\s)-\s?[^\s""-][^\s""]*(?: [^\s""-][^\s""]*)?")] private static partial Regex Setting();
     [GeneratedRegex(@"^#{1,6} .*$")] private static partial Regex Heading();
     [GeneratedRegex(@"^ *(- |\d+\. )|^>( |$)")] private static partial Regex LineMark();
     [GeneratedRegex(@"\*\*|__|~~|\[\* ")] private static partial Regex InlineMark();
     [GeneratedRegex(@"\[\[[^\[\]\n]{1,200}\]\]")] private static partial Regex InlineLink();
-    [GeneratedRegex(@"\{[^{}\n]* - [^{}\n]*\}")] private static partial Regex InlineStyle();
+    [GeneratedRegex(@"\{[^{}\n]* -\s?[^}\n]+\}")] private static partial Regex InlineStyle();
 
     // Colour ranges of one source line, sorted and never overlapping (UTF-16 offsets into the line).
     public static IReadOnlyList<HyphenToken> Tokens(string line)
@@ -77,6 +78,11 @@ public static partial class HyphenOutline
         if (Command().Match(line) is { Success: true } command)
         {
             tokens.Add(new(0, command.Length, HyphenTokenKind.Command));
+            Add(Quoted(), HyphenTokenKind.String); Add(Setting(), HyphenTokenKind.Attribute);
+        }
+        else if (IndentedCommand().Match(line) is { Success: true } indented)
+        {
+            tokens.Add(new(2, indented.Groups[1].Length, HyphenTokenKind.Command));
             Add(Quoted(), HyphenTokenKind.String); Add(Setting(), HyphenTokenKind.Attribute);
         }
         Add(Heading(), HyphenTokenKind.Heading); Add(LineMark(), HyphenTokenKind.Marker);

@@ -37,7 +37,7 @@ public partial class WeftView
         label.PushMeta(NoteMeta + number, RichTextLabel.MetaUnderline.Never); label.PushColor(WeftTheme.Current.Accent);
         label.AddText("[" + number + "]");
         label.Pop(); label.Pop(); label.Pop(); label.Pop();
-        // An effect asks for a redraw every frame so it can animate. This one stands still, and the map's idle rendering counts on that.
+        // An effect asks for a redraw every frame so it can animate. This one stands still, so idle rendering stays idle.
         label.SetProcessInternal(false);
     }
     private void RememberMarks(WeftParagraph paragraph, Control label)
@@ -58,11 +58,16 @@ public partial class WeftView
     public void ActivateNote(int number) { if (NotesShown == WeftNotesShown.Below) ShowNote(number); else NoteActivated?.Invoke(number); }
     public void ReturnFromNote(int number) { if (NotesShown == WeftNotesShown.Only) NoteReturned?.Invoke(number); else ShowMark(number); }
     public void ShowNote(int number) { if (_noteRows.TryGetValue(number, out var row)) ScrollTo(row); }
-    // A mark inside a closed section appears once the sections open.
+    // A mark inside a closed section or folded table row appears once they open.
     public void ShowMark(int number)
     {
         if (_noteMarks.TryGetValue(number, out var mark)) { ScrollTo(mark); return; }
-        _returnTo = number; _closedHeadings.Clear(); Refresh();
+        _returnTo = number; _closedHeadings.Clear();
+        if (_document is not null && _notes.FirstOrDefault(n => n.Number == number) is { } note)
+            foreach (var table in _document.Blocks.OfType<WeftTable>())
+                if (note.Source.Start >= table.Span.Start && note.Source.Start < table.Span.Start + table.Span.Length)
+                    foreach (var fold in WeftFolds.Of(table)) OpenFolds.Add(KeyOf(table, fold));
+        Refresh();
     }
     private void FinishReturn()
     {
@@ -78,8 +83,8 @@ public partial class WeftView
 
     private void ConfigureNote(RichTextLabel label, WeftNoteMark mark, double width, WeftStyle style)
     {
-        Prepare(label, width, style); label.MetaUnderlined = false;
-        label.PushMeta(ReturnMeta + mark.Number); label.PushColor(WeftTheme.Current.Accent); label.AddText("[" + mark.Number + "] "); label.Pop(); label.Pop();
+        Prepare(label, width, style); label.MetaUnderlined = LinkUnderline;
+        label.PushMeta(ReturnMeta + mark.Number, RichTextLabel.MetaUnderline.Never); label.PushColor(WeftTheme.Current.Accent); label.AddText("[" + mark.Number + "] "); label.Pop(); label.Pop();
         foreach (var run in mark.Note.Runs) AddRun(label, run, style);
     }
     private double NoteList(double width, double y, WeftStyle style)

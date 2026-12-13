@@ -26,6 +26,8 @@ public partial class HyphenEditorPanel : VBoxContainer
     // source, so its screen offers no direct editing.
     public Func<string, string>? PreviewText { get; set; }
     public WeftStylePatch? PreviewStyle { get; set; }
+    // Proportionally scrolls the preview alongside the source in side-by-side mode.
+    public bool SyncScroll { get; set; } = true;
     public event Action? SourceChanged;
     public event Action<WeftResult, WeftElement>? LinkRequested;
     public WeftResult? PreviewSnapshot => _snapshot;
@@ -41,6 +43,16 @@ public partial class HyphenEditorPanel : VBoxContainer
         var scroll = new ScrollContainer { Name = "HyphenPreviewScroll", CustomMinimumSize = new(0, 180), SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         _split.AddChild(scroll); scroll.AddChild(Preview);
+        var sourceBar = SourceEdit.GetVScrollBar();
+        var previewBar = scroll.GetVScrollBar();
+        sourceBar.ValueChanged += value =>
+        {
+            if (!SyncScroll || Mode != HyphenMode.Split) return;
+            double sourceMax = sourceBar.MaxValue - sourceBar.Page;
+            double previewMax = previewBar.MaxValue - previewBar.Page;
+            if (sourceMax <= 0 || previewMax <= 0) return;
+            scroll.ScrollVertical = (int)Math.Round(Math.Clamp(value / sourceMax, 0, 1) * previewMax);
+        };
         BuildStatusBar(); AddChild(_previewTimer);
         _previewTimer.Timeout += RefreshPreview;
         SourceEdit.TextChanged += DraftChanged;
@@ -60,14 +72,24 @@ public partial class HyphenEditorPanel : VBoxContainer
         _version = version; _images = images; _snapshot = null; ClearIssues();
         _syncing = true; SourceEdit.Text = source; _syncing = false;
         ResetDraft(source, version, bindings);
-        if (Draft.Source != SourceEdit.Text) Draft.SetText(SourceEdit.Text);
+        if (Draft.Source != SourceEdit.Text)
+        {
+            if (source.Replace("\r\n", "\n") == SourceEdit.Text)
+            {
+                for (int i = source.Length - 1; i >= 0; i--)
+                    if (source[i] == '\r' && i + 1 < source.Length && source[i + 1] == '\n') Draft.Replace(new(i, 1), "");
+            }
+            else Draft.SetText(SourceEdit.Text);
+            Draft.ClearHistory();
+            if (_built) UpdateTools();
+        }
         if (_built) RefreshPreview();
     }
 
     public void RefreshPreview()
     {
         if (!_built) return;
-        // TextEdit is the authoritative draft; do not rewrite it or its native undo history.
+        // HyphenDraft owns the undo history; do not rewrite SourceEdit while previewing.
         _previewTimer.Stop();
         _previewText = SourceEdit.Text;
         _snapshot = WeftParser.Parse(_previewText, _version);

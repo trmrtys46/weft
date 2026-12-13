@@ -71,10 +71,26 @@ public static class HyphenEdits
     {
         if (revision != draft.Revision) throw new InvalidOperationException(T("Select again."));
         var e = target.Element ?? throw new ArgumentException(T("Styling plain body text is not supported yet."));
-        string name = attribute.EndsWith("px") ? "size" : attribute.StartsWith('#') ? "color" : attribute;
-        var old = e.Attributes.FirstOrDefault(a => a.Name == name || name is "cnt" or "lft" or "rgt" && a.Name is "cnt" or "lft" or "rgt");
-        if (old is not null) ValidateAndReplace(draft, old.Span, attribute == "b" ? "" : "- " + attribute + " ");
-        else ValidateAndReplace(draft, End(draft.Source, e), " - " + attribute);
+        string trimmed = attribute.Trim();
+        int space = trimmed.IndexOfAny([' ', '\t']);
+        string name = trimmed.StartsWith('#') ? "color"
+            : trimmed.EndsWith("px", StringComparison.Ordinal) && space < 0 ? "size"
+            : space < 0 ? trimmed : trimmed[..space];
+        var old = e.Attributes.FirstOrDefault(a => a.Name == name
+            || (name is "cnt" or "lft" or "rgt" && a.Name is "cnt" or "lft" or "rgt")
+            || (name is "top" or "mid" or "bot" && a.Name is "top" or "mid" or "bot"));
+        if (old is not null)
+        {
+            int end = old.Span.Start + old.Span.Length;
+            while (end > old.Span.Start && char.IsWhiteSpace(draft.Source[end - 1])) end--;
+            if (trimmed is "b" or "i" or "u" && old.Name == trimmed)
+            {
+                int removeStart = old.Span.Start > 0 && char.IsWhiteSpace(draft.Source[old.Span.Start - 1]) ? old.Span.Start - 1 : old.Span.Start;
+                ValidateAndReplace(draft, new(removeStart, end - removeStart), "");
+            }
+            else ValidateAndReplace(draft, new(old.Span.Start, end - old.Span.Start), "- " + trimmed);
+        }
+        else ValidateAndReplace(draft, End(draft.Source, e), " - " + trimmed);
     }
     private static WeftSpan End(string source, WeftElement e)
     {

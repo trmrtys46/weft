@@ -18,7 +18,7 @@ public partial class WeftView
     private void ConfigureParagraph(RichTextLabel label, WeftParagraph paragraph, double width, WeftStyle style, string? number = null)
     {
         var block = BlockStyle(paragraph, style);
-        Prepare(label, width, block);
+        Prepare(label, width, block); label.MetaUnderlined = LinkUnderline;
         if (number is not null) { label.PushColor(WeftTheme.Current.Accent); label.AddText(number + ". "); label.Pop(); }
         for (int index = 0; index < paragraph.Lines.Count; index++)
         {
