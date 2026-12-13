@@ -1,0 +1,6 @@
+weft 10
+group horizontal @0+52
+  photo "Palace" @7+6 in @0+24
+    - hei "80px" @14+10
+  photo "Arms" @33+4 in @25+23
+    - hei "80px" @38+10

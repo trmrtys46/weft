@@ -1,0 +1,8 @@
+weft 10 invalid
+error WEFT_ALIGN @21+29
+paragraph text align=center @0+51
+  line 0 @0+20
+    run "centred line" @1+12 align=center
+  line 0 @21+29
+    run "only part" @22+9 align=center
+    run " of the line" @38+12

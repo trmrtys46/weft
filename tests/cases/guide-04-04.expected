@@ -1,0 +1,9 @@
+weft 10
+group vertical @0+79
+  photo "Palace" @7+6 in @0+79
+    - wid "200px" @14+12
+    - hei "80px" @26+11
+    - pad "4px" @37+10
+    - fit "cover" @47+12
+    - frm "#B80000" @59+14
+    - cnt "" @73+5

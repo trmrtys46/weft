@@ -1,0 +1,6 @@
+weft 10
+paragraph text @0+53
+  line 0 @0+25
+    run "**literal asterisks**" @0+25
+  line 0 @26+27
+    run "photo) text, not a command" @26+27

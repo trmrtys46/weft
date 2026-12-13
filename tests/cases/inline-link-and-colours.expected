@@ -1,0 +1,7 @@
+weft 10
+paragraph text @0+83
+  line 0 @0+82
+    run "The capital is " @0+15
+    run "Arden Castle" @19+12 bold link @19+12
+    run ". " @35+2
+    run "coloured text" @38+13 size=20 color=#FFC0392B bg=#FFFFF3C4

@@ -1,0 +1,10 @@
+weft 10
+table) - cols 2
+(row)
+(cell) "Suppliers" - colspan 2 - cnt
+(row)
+(cell) "Parts" - rowspan 2
+(cell) "Tyres"
+(row)
+(cell) "Wheels"
+;

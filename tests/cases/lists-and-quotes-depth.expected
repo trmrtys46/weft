@@ -1,0 +1,20 @@
+weft 10
+paragraph list @0+26
+  line 1 "•" @0+5
+    run "one" @2+3
+  line 2 "•" @6+7
+    run "two" @10+3
+  line 3 "•" @14+11
+    run "three" @20+5
+paragraph text @26+27
+  line 0 @26+26
+    run "      - four is not a list" @26+26
+paragraph list @53+12
+  line 1 "1." @53+11
+    run "numbered" @56+8
+paragraph quote @65+28
+  line 1 @65+7
+    run "quote" @67+5
+  line 1 @73+1
+  line 1 @75+17
+    run "quote continued" @77+15

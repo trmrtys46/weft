@@ -1,0 +1,11 @@
+weft 10 invalid
+error WEFT_UNCLOSED @40+0
+table 1x2 open @0+40
+  - cols "2" @7+8
+  row "" @21+0 in @16+5
+  cell 0,0 span 1x1
+    cell "a" @29+1 in @22+8
+      run "a" @29+1
+  cell 0,1 span 1x1
+    cell "b" @38+1 in @31+8
+      run "b" @38+1

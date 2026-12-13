@@ -1,0 +1,11 @@
+weft 10
+paragraph text @0+32
+  line 0 @0+10
+    run "first line" @0+10
+  line 0 @11+20
+    run "the line right below" @11+20
+paragraph blank @32+1
+  line 0 @32+0
+paragraph text @33+35
+  line 0 @33+35
+    run "a new paragraph after an empty line" @33+35

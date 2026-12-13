@@ -1,0 +1,36 @@
+weft 10
+table 2x2 @0+263
+  - cols "2" @7+9
+  - widths "160px,1" @16+17
+  - pad "12px" @33+10
+  row "" @49+0 in @44+5
+  row "" @112+0 in @106+11
+    - fld "" @112+5
+  cell 0,0 span 1x2
+    cell "History" @57+9 in @50+55
+      - colspan "2" @67+12
+      - b "" @79+4
+      - bg "#000000" @83+13
+      - color "#FFFFFF" @96+9
+      run "History" @58+7
+  cell 1,0 span 1x1
+    cell "1871" @125+6 in @118+25
+      - cnt "" @132+6
+      - mid "" @138+5
+      run "1871" @126+4
+  cell 1,1 span 1x1
+    cell "Empire founded" @151+16 in @144+23
+      run "Empire founded" @152+14
+    paragraph text @170+48
+      line 0 @170+47
+        run "The body goes on, with " @170+23
+        run "marks" @195+5 bold
+        run " and " @202+5
+        run "links" @209+5 link @209+5
+        run "." @216+1
+    group vertical @220+41
+      photo "Flag" @227+4 in @220+29
+        - hei "100px" @232+12
+        - des "" @244+5
+      caption "Flag" @253+6 in @252+8 owner 0
+        run "Flag" @254+4

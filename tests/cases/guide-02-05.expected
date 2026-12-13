@@ -1,0 +1,9 @@
+weft 10
+paragraph text @0+56
+  line 0 @0+56
+    run "Arden was founded in 1871" @0+25
+    run "" @25+31
+      note @28+27
+        run "Some sources give " @28+18
+        run "1869" @48+4 bold
+        run "." @54+1

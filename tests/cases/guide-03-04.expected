@@ -1,0 +1,17 @@
+weft 10
+table 1x2 @0+119
+  - cols "2" @7+8
+  row "" @21+0 in @16+5
+  cell 0,0 span 1x1
+    cell "Emphasis" @29+10 in @22+57
+      - b "" @40+4
+      - size "18" @44+7
+      - color "#FFFFFF" @51+10
+      - bg "#287FC2" @61+13
+      - cnt "" @74+5
+      run "Emphasis" @30+8
+  cell 0,1 span 1x1
+    cell "**bold text** and a [[link]]" @87+30 in @80+37
+      run "bold text" @90+9 bold
+      run " and a " @101+7
+      run "link" @110+4 link @110+4

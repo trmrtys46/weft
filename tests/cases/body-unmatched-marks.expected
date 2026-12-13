@@ -1,0 +1,9 @@
+weft 10
+paragraph text @0+75
+  line 0 @0+17
+    run "**no closing pair" @0+17
+  line 0 @18+36
+    run "underline ~~crossing marks" @20+26 underline
+    run " out~~" @48+6
+  line 0 @55+19
+    run "empty **** and ____" @55+19

@@ -1,0 +1,11 @@
+weft 10
+table) - cols 2
+(row)
+(cell) "History" - colspan 2 - b
+(row) - fld
+(cell) "1871"
+(cell) "Empire founded"
+(row) - fld
+(cell) "1918"
+(cell) "Empire dissolved"
+;

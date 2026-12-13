@@ -1,0 +1,11 @@
+weft 10
+group horizontal @0+112
+  - cols "2" @79+9
+  - gap "12px" @88+11
+  - widths "2,1" @99+12
+  photo "Palace" @7+6 in @0+24
+    - hei "60px" @14+10
+  photo "Arms" @33+4 in @25+23
+    - hei "60px" @38+10
+  photo "Harbour" @57+7 in @49+26
+    - hei "60px" @65+10

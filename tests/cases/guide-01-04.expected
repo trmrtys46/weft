@@ -1,0 +1,10 @@
+weft 10
+paragraph text align=center @0+21
+  line 0 @0+20
+    run "centred line" @1+12 align=center
+paragraph text align=right @21+27
+  line 0 @21+26
+    run "right-aligned line" @22+18 align=right
+paragraph heading align=center @48+25
+  line 1 @48+25
+    run "centred heading" @51+15 align=center

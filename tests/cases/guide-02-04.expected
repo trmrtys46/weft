@@ -1,0 +1,6 @@
+weft 10
+paragraph quote @0+41
+  line 1 @0+25
+    run "Those who cross the sea" @2+23
+  line 1 @26+15
+    run "do not return" @28+13

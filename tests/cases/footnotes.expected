@@ -1,0 +1,15 @@
+weft 10
+paragraph text @0+41
+  line 0 @0+40
+    run "Body" @0+4
+    run "" @4+14
+      note @7+10
+        run "first note" @7+10
+    run " then" @18+5
+    run "" @23+17
+      note @26+13
+        run "bold" @28+4 bold
+        run " note" @34+5
+paragraph heading @41+41
+  line 1 @41+40
+    run "Heading[* a note in a heading is text]" @43+38

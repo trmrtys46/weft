@@ -1,0 +1,12 @@
+weft 10
+table 1x1 @0+106
+  - cols "1" @7+8
+  row "" @21+0 in @16+5
+  cell 0,0 span 1x1
+    cell "Kingdom of Arden" @29+18 in @22+82
+      - cnt "" @48+6
+      - size "20" @54+7
+      - deco "Crown" @61+15 value @68+7
+      - deco-pos "br" @76+14
+      - deco-wid "23%" @90+14
+      run "Kingdom of Arden" @30+16

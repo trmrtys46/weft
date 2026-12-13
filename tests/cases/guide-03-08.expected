@@ -1,0 +1,12 @@
+weft 10
+table 1x1 @0+100
+  - cols "1" @7+8
+  row "" @21+0 in @16+5
+  cell 0,0 span 1x1
+    cell "National symbols" @29+18 in @22+25
+      run "National symbols" @30+16
+    paragraph list @50+49
+      line 1 "•" @50+21
+        run "Flag: a white tower" @52+19
+      line 1 "•" @74+24
+        run "Anthem: The King's Sea" @76+22

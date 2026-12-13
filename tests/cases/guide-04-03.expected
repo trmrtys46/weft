@@ -1,0 +1,8 @@
+weft 10
+group vertical @0+57
+  photo "Palace" @7+6 in @0+30
+    - hei "80px" @14+11
+    - des "" @25+5
+  caption "The palace front" @32+18 in @31+26 owner 0
+    - cnt "" @51+5
+    run "The palace front" @33+16

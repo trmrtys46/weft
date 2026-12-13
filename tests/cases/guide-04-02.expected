@@ -1,0 +1,6 @@
+weft 10
+link @0+73
+  link "France" @6+6 in @0+73
+    - as "French Third Republic" @13+29 value @18+23
+    - icon "Flag of France" @42+24 value @49+16
+    - size "14" @66+6

@@ -1,0 +1,4 @@
+weft 10
+paragraph text @0+21
+  line 0 @0+21
+    run "North - South" @1+15 bold

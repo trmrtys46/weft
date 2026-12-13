@@ -1,0 +1,14 @@
+weft 10
+table 1x2 @0+120
+  - cols "2" @7+9
+  - widths "90px,1" @16+16
+  - wid "300px" @32+12
+  - cnt "" @44+5
+  row "" @56+0 in @50+16
+    - hei "48px" @56+10
+  cell 0,0 span 1x1
+    cell "Item" @74+6 in @67+13
+      run "Item" @75+4
+  cell 0,1 span 1x1
+    cell "A row grows with its content" @88+30 in @81+37
+      run "A row grows with its content" @89+28

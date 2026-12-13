@@ -1,0 +1,10 @@
+weft 10 invalid
+error WEFT_ATTRIBUTE @19+4
+error WEFT_DUPLICATE @50+3
+paragraph text @0+76
+  line 0 @0+24
+    run "unknown attribute" @1+17
+  line 0 @25+29
+    run "duplicate attribute" @26+19
+  line 0 @55+20
+    run "{no attributes here}" @55+20

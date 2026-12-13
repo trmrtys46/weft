@@ -1,0 +1,10 @@
+weft 10
+paragraph text @0+65
+  line 0 @0+42
+    run "bold" @2+4 bold
+    run ", " @8+2
+    run "underline" @12+9 underline
+    run ", " @23+2
+    run "strikethrough" @27+13 strike
+  line 0 @43+22
+    run "bold underline" @47+14 bold underline

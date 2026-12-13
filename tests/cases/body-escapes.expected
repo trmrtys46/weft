@@ -1,0 +1,10 @@
+weft 10
+paragraph text @0+69
+  line 0 @0+16
+    run "# not a heading" @0+16
+  line 0 @17+12
+    run "photo) text" @17+12
+  line 0 @30+12
+    run "C:\\path\\file" @30+12
+  line 0 @43+25
+    run "**literal asterisks**" @43+25

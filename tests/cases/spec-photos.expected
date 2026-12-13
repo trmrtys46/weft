@@ -1,0 +1,19 @@
+weft 10
+group horizontal @0+172
+  - cols "2" @138+9
+  - gap "12px" @147+11
+  - widths "2,1" @158+12
+  photo "Palace" @7+6 in @0+45
+    - hei "160px" @14+12
+    - fit "contain" @26+14
+    - des "" @40+5
+  caption "The palace front" @47+18 in @46+30 owner 0
+    - size "12" @66+7
+    - b "" @73+3
+    run "The palace front" @48+16
+  photo "Arms" @85+4 in @77+41
+    - hei "160px" @90+12
+    - pad "12px" @102+11
+    - des "" @113+5
+  caption "Coat of arms" @120+14 in @119+15 owner 2
+    run "Coat of arms" @121+12

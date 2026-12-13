@@ -1,0 +1,12 @@
+weft 10
+paragraph list @0+98
+  line 1 "•" @0+23
+    run "Capital: Arden Castle" @2+21
+  line 1 "•" @24+25
+    run "Religion: the Sun Faith" @26+23
+  line 2 "•" @50+23
+    run "It has two branches" @54+19
+  line 1 "1." @74+11
+    run "Founding" @77+8
+  line 1 "2." @86+12
+    run "Secession" @89+9

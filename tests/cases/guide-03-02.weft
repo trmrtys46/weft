@@ -1,0 +1,6 @@
+weft 10
+table) - cols 2 - widths 90px,1 - wid 300px - cnt
+(row) - hei 48px
+(cell) "Item"
+(cell) "A row grows with its content"
+;

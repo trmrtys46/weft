@@ -1,0 +1,10 @@
+weft 10
+paragraph text @0+67
+  line 0 @0+32
+    run "The capital is " @0+15
+    run "Arden Castle" @17+12 link @17+12
+    run "." @31+1
+  line 0 @33+34
+    run "They follow " @33+12
+    run "the Sun Faith" @49+13 bold link @49+13
+    run "." @66+1

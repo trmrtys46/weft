@@ -1,0 +1,9 @@
+weft 10
+- one
+  - two
+    - three
+      - four is not a list
+1. numbered
+> quote
+>
+> quote continued

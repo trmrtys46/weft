@@ -1,0 +1,13 @@
+weft 10
+paragraph text @0+47
+  line 0 @0+29
+    run "Ünïcödé 🌊🌊 " @0+13
+    run "bøld" @15+4 bold
+    run " " @21+1
+    run "Ærø" @24+3 link @24+3
+  line 0 @30+16
+    run "ß" @31+1 bold
+    run " " @37+1
+    run "" @38+8
+      note @41+4
+        run "ñote" @41+4

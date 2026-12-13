@@ -1,0 +1,25 @@
+weft 10
+table 3x2 @0+158
+  - cols "2" @7+8
+  row "" @21+0 in @16+5
+  row "" @61+0 in @55+11
+    - fld "" @61+5
+  row "" @111+0 in @105+11
+    - fld "" @111+5
+  cell 0,0 span 1x2
+    cell "History" @29+9 in @22+32
+      - colspan "2" @39+12
+      - b "" @51+3
+      run "History" @30+7
+  cell 1,0 span 1x1
+    cell "1871" @74+6 in @67+13
+      run "1871" @75+4
+  cell 1,1 span 1x1
+    cell "Empire founded" @88+16 in @81+23
+      run "Empire founded" @89+14
+  cell 2,0 span 1x1
+    cell "1918" @124+6 in @117+13
+      run "1918" @125+4
+  cell 2,1 span 1x1
+    cell "Empire dissolved" @138+18 in @131+25
+      run "Empire dissolved" @139+16

@@ -1,0 +1,6 @@
+weft 10
+table) - cols 2
+(row)
+(cell) "Emphasis" - b - 18px - #FFFFFF - bg #287FC2 - cnt
+(cell) "**bold text** and a [[link]]"
+;

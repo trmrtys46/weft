@@ -1,0 +1,10 @@
+weft 10
+paragraph text @0+84
+  line 0 @0+20
+    run "red text" @1+8 color=#FFC0392B
+  line 0 @21+23
+    run "large text" @22+10 bold size=22
+  line 0 @45+12
+    run "italic" @46+6 italic
+  line 0 @58+26
+    run "highlighter" @59+11 bg=#FFFFF3B0

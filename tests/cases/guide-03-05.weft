@@ -1,0 +1,9 @@
+weft 10
+table) - cols 2
+(row) - hei 56px
+(cell) "top left"
+(cell) "bottom right" - rgt - bot
+(row) - hei 56px
+(cell) "centre" - cnt - mid
+(cell) "middle right" - rgt - mid
+;

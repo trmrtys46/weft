@@ -1,0 +1,14 @@
+weft 10
+paragraph heading @0+11
+  line 1 @0+9
+    run "Heading" @2+7
+paragraph text @11+20
+  line 0 @11+18
+    run "Body " @11+5
+    run "Café" @18+4 link @18+4
+    run " text" @24+5
+paragraph blank @31+2
+  line 0 @31+0
+paragraph text @33+16
+  line 0 @33+14
+    run "Next paragraph" @33+14

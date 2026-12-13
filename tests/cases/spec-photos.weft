@@ -1,0 +1,6 @@
+weft 10
+photo) Palace - hei 160px - fit contain - des
+("The palace front" - 12px - b
+(photo) Arms - hei 160px - pad 12px - des
+("Coat of arms"
+(h - cols 2 - gap 12px - widths 2,1;

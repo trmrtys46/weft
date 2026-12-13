@@ -1,0 +1,11 @@
+weft 10
+table) - cols 2 - widths 160px,1 - pad 12px
+(row)
+(cell) "History" - colspan 2 - b - bg #000000 - #FFFFFF
+(row) - fld
+(cell) "1871" - cnt - mid
+(cell) "Empire founded"
+  The body goes on, with **marks** and [[links]].
+  photo) Flag - hei 100px - des
+  ("Flag";
+;

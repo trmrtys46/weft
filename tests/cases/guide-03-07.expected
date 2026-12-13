@@ -1,0 +1,8 @@
+weft 10
+table 1x1 @0+68
+  - cols "1" @7+9
+  - frm "#287FC2" @16+13
+  row "" @35+0 in @30+5
+  cell 0,0 span 1x1
+    cell "A table with a border" @43+23 in @36+30
+      run "A table with a border" @44+21

@@ -1,0 +1,12 @@
+weft 10
+paragraph heading @0+6
+  line 1 @0+5
+    run "one" @2+3
+paragraph heading @6+11
+  line 6 @6+10
+    run "six" @13+3
+paragraph text @17+49
+  line 0 @17+30
+    run "####### seven is not a heading" @17+30
+  line 0 @48+17
+    run "#no space is text" @48+17

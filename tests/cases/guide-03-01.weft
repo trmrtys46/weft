@@ -1,0 +1,9 @@
+weft 10
+table) - cols 2
+(row)
+(cell) "Capital" - b
+(cell) "Arden Castle"
+(row)
+(cell) "Religion" - b
+(cell) "the Sun Faith"
+;
