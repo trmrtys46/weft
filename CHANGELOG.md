@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+### Fixed
+- `HyphenEditorPanel` builds again in projects with implicit `System` usings: typing undo now uses `System.Environment.TickCount64` instead of the ambiguous `Environment`.
+
 ## 1.1.0
 
 ### Added

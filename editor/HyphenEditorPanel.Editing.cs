@@ -36,7 +36,7 @@ public partial class HyphenEditorPanel
     private void TrackSource()
     {
         if (_syncing) return;
-        long now = Environment.TickCount64;
+        long now = System.Environment.TickCount64;
         bool burst = now - _lastTypeMs < 1000;
         _lastTypeMs = now;
         try { Draft.SetText(SourceEdit.Text, burst); SourceEdit.ClearUndoHistory(); }
